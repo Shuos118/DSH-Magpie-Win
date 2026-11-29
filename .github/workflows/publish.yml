@@ -71,7 +71,8 @@ jobs:
         run: npm pack --dry-run
 
       - name: 发布到 npm（Trusted Publishing + provenance）
-        if: github.event_name == 'push' || inputs.dry-run == false
+        # 布尔输入在 if 里不会自动转型，用 != true 判断，避免 "false" 字符串被当成真值
+        if: github.event_name == 'push' || inputs.dry-run != true
         run: |
           # 预发布版本（如 1.4.0-win.1）打 next 标签，避免覆盖 latest
           VERSION="$(node -p "require('./package.json').version")"
