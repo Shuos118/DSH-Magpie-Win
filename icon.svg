@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  dsh-magpie 图标
+  图形构成：左下角一个实心节点，向外放射三段渐次展开的弧。
+  语义：网关节点与其分发的数据流；弧线的层叠同时暗示喜鹊展开的羽翼。
+  使用 currentColor，跟随界面主题着色。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="dsh-magpie">
+  <title>dsh-magpie</title>
+  <g transform="translate(-1 -4)">
+    <circle cx="6.4" cy="17.6" r="2.3" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round">
+      <path d="M10 15.3C11.5 14.4 12.4 13 12.8 11.1"/>
+      <path d="M10.2 18.9C13.3 17.6 15.2 15 16.2 11.4"/>
+      <path d="M9.4 21.7C14.7 20.4 18.8 16.8 20.7 10.6"/>
+    </g>
+  </g>
+</svg>
