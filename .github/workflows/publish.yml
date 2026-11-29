@@ -1,12 +1,24 @@
 name: Publish to npm
 
-# 走 npm Trusted Publishing（OIDC），不需要 NODE_AUTH_TOKEN：
-# 在 npmjs.com → 包 → Settings → Trusted Publisher 里配置
-#   Repository owner: Hipple
-#   Repository name: dsh-go-magpie
+# 触发方式：
+#   1. 手动：Actions 页面 → 本工作流 → Run workflow（workflow_dispatch）
+#   2. 自动：推送 v 开头的 tag，例如 git tag v1.4.0-win.1 && git push origin v1.4.0-win.1
+#
+# 发布走 npm Trusted Publishing（OIDC），不需要 NODE_AUTH_TOKEN。
+# 前置配置：npmjs.com → 该包 → Settings → Trusted Publisher
+#   Repository owner: Shuos118
+#   Repository name: dsh-magpie
 #   Workflow filename: publish.yml
-#   Environment: 留空（本工作流不使用 environment）
+#   Environment: 留空
+#
+# 也可以改用传统方式：在仓库 Secrets 里添加 NPM_TOKEN，并取消下面的注释。
 on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: '只打包校验，不实际发布'
+        type: boolean
+        default: false
   push:
     tags:
       - 'v*'
@@ -29,10 +41,23 @@ jobs:
       - name: npm 版本（Trusted Publishing 需要 11.5.1+）
         run: npm --version
 
-      - name: 测试
-        run: npm test
+      - name: 语法检查
+        run: |
+          for f in lib/*.js; do
+            echo "check $f"
+            node --check "$f"
+          done
+
+      - name: 运行测试（仅当存在测试文件）
+        run: |
+          if ls test/*.test.js >/dev/null 2>&1; then
+            npm test
+          else
+            echo "没有测试文件，跳过"
+          fi
 
       - name: 校验 tag 与 package.json 版本一致
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
           PKG="$(node -p "require('./package.json').version")"
           TAG="${GITHUB_REF_NAME#v}"
@@ -42,5 +67,17 @@ jobs:
             exit 1
           fi
 
+      - name: 打包预览
+        run: npm pack --dry-run
+
       - name: 发布到 npm（Trusted Publishing + provenance）
-        run: npm publish --access public --provenance
+        if: github.event_name == 'push' || inputs.dry-run == false
+        run: |
+          # 预发布版本（如 1.4.0-win.1）打 next 标签，避免覆盖 latest
+          VERSION="$(node -p "require('./package.json').version")"
+          case "$VERSION" in
+            *-*) TAG=next ;;
+            *)   TAG=latest ;;
+          esac
+          echo "publishing $VERSION with tag $TAG"
+          npm publish --access public --provenance --tag "$TAG"
