@@ -33,7 +33,7 @@ dsh plugin --profile desktop add link:/path/to/dsh-magpie --config.minimumReleas
 从 npm 安装：
 
 ```bash
-dsh plugin --profile desktop add dsh-magpie
+dsh plugin --profile desktop add dsh-magpie-win
 ```
 
 安装完成后重启 DeepSeek Harness。侧栏出现 **Magpie** 图标，点击即可打开面板。

@@ -5,13 +5,13 @@ name: Publish to npm
 #   2. 自动：推送 v 开头的 tag，例如 git tag v1.4.0-win.1 && git push origin v1.4.0-win.1
 #
 # 发布走 npm Trusted Publishing（OIDC），不需要 NODE_AUTH_TOKEN。
-# 前置配置：npmjs.com → 该包 → Settings → Trusted Publisher
+# 前置配置：npmjs.com → 包 dsh-magpie-win → Settings → Trusted Publisher
 #   Repository owner: Shuos118
 #   Repository name: dsh-magpie
 #   Workflow filename: publish.yml
 #   Environment: 留空
 #
-# 也可以改用传统方式：在仓库 Secrets 里添加 NPM_TOKEN，并取消下面的注释。
+# 注意：npm 包名 dsh-magpie 已被他人占用（E404），本项目使用 dsh-magpie-win。
 on:
   workflow_dispatch:
     inputs:

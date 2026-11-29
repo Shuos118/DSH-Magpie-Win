@@ -31,7 +31,7 @@ dsh plugin --profile desktop add link:/path/to/dsh-magpie --config.minimumReleas
 Install from npm:
 
 ```bash
-dsh plugin --profile desktop add dsh-magpie
+dsh plugin --profile desktop add dsh-magpie-win
 ```
 
 Restart DeepSeek Harness after installation. A **Magpie** icon appears in the sidebar.

@@ -1,5 +1,5 @@
-{
-  "name": "dsh-magpie",
+﻿{
+  "name": "dsh-magpie-win",
   "version": "1.4.0-win.1",
   "description": "Installs and supervises the magpie gateway inside DeepSeek Harness, with process management and a graphical configuration panel. Supports Linux and Windows.",
   "license": "MIT",
