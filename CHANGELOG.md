@@ -1,8 +1,8 @@
 # 更新记录
 
-本项目遵循语义化版本。版本号后缀 `-win.N` 表示基于对应上游版本的 Windows 分支修订。
+本项目遵循语义化版本，版本号与上游 dsh-go-magpie 对齐。
 
-## 1.4.0-win.1
+## 1.4.0
 
 首个发布版本，基于 dsh-go-magpie 1.4.0。
 
@@ -17,13 +17,13 @@
 ### 变更
 
 - 平台判定由仅 Linux 扩展为 Linux 与 Windows
-- Windows 下配置文件与二进制存放于 `%LOCALAPPDATA%\dsh-magpie`
+- Windows 下配置文件与二进制存放于 `%LOCALAPPDATA%\dsh-magpie-win`
 - 子进程统一设置 `windowsHide`，启动时不再出现控制台窗口
 - 面板采用 Miuix 视觉规范：大圆角、胶囊按钮、半透明表面层级、统一缓动曲线
 - 面板版本一栏显示插件版本，另增 magpie 版本一行
 - 网关地址仅保留复制操作；Web 地址保留打开与复制
 - 项目更名为 dsh-magpie-win：包名、插件 id、`cordis.patch.yml`、HTTP 路由前缀、README 与图标文案统一
-- Windows 数据目录仍沿用 `%LOCALAPPDATA%\dsh-magpie`，避免升级时重新下载 91 MB 二进制
+- Windows 数据目录仍沿用 `%LOCALAPPDATA%\dsh-magpie-win`，避免升级时重新下载 91 MB 二进制
 
 ### 工具
 
