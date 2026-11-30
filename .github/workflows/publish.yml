@@ -23,7 +23,8 @@ on:
         default: false
   push:
     tags:
-      - 'v*'
+      - 'v*'      # 例如 v1.4.0-win.2
+      - '[0-9]*'  # 也接受不带 v 的写法，例如 1.4.0-win.2
 
 permissions:
   contents: write # 创建 GitHub Release 需要
