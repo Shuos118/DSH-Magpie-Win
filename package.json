@@ -38,6 +38,15 @@
     "gateway",
     "autostart"
   ],
+  "author": "Shuos118",
+  "homepage": "https://github.com/Shuos118/dsh-magpie-win#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shuos118/dsh-magpie-win.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Shuos118/dsh-magpie-win/issues"
+  },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
