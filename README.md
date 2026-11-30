@@ -1,4 +1,6 @@
-﻿# dsh-magpie
+﻿# dsh-magpie-win
+
+ [English](README.en.md)
 
 将 magpie 本地网关塞进 DeepSeek Harness 
 
