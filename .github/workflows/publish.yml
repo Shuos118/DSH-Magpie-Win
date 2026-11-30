@@ -1,17 +1,19 @@
 name: Publish to npm
 
 # 触发方式：
-#   1. 手动：Actions 页面 → 本工作流 → Run workflow（workflow_dispatch）
-#   2. 自动：推送 v 开头的 tag，例如 git tag v1.4.0-win.1 && git push origin v1.4.0-win.1
+#   1. 手动：Actions → 本工作流 → Run workflow（可勾 dry-run 只校验不发布）
+#   2. 自动：推送 v 开头的 tag，例如
+#        git tag v1.4.0-win.1 && git push origin v1.4.0-win.1
 #
-# 发布走 npm Trusted Publishing（OIDC），不需要 NODE_AUTH_TOKEN。
-# 前置配置：npmjs.com → 包 dsh-magpie-win → Settings → Trusted Publisher
+# 认证方式（自动选择）：
+#   · 配了 NPM_TOKEN secret → 用它发布（Automation token 可以创建新包）
+#   · 没配 NPM_TOKEN        → 走 npm Trusted Publishing（OIDC），此时包必须已存在
+#
+# Trusted Publisher 配置位置：npmjs.com → 包 dsh-magpie-win → Settings → Trusted Publisher
 #   Repository owner: Shuos118
-#   Repository name: dsh-magpie-win   ← 必须与 GitHub 仓库全名一致；仓库改过名的话这里要同步改，否则 OIDC 校验不过
+#   Repository name: dsh-magpie-win
 #   Workflow filename: publish.yml
 #   Environment: 留空
-#
-# 注意：npm 包名 dsh-magpie 已被他人占用（E404），本项目使用 dsh-magpie-win。
 on:
   workflow_dispatch:
     inputs:
@@ -24,12 +26,15 @@ on:
       - 'v*'
 
 permissions:
-  contents: read
-  id-token: write # 发布证明（provenance）与 Trusted Publishing 必需
+  contents: write # 创建 GitHub Release 需要
+  id-token: write # provenance 与 Trusted Publishing 必需
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tarball: ${{ steps.meta.outputs.tarball }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,6 +42,15 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+
+      - name: 读取包信息
+        id: meta
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tarball=$(node -p "require('./package.json').name")-$VERSION.tgz" >> "$GITHUB_OUTPUT"
+          echo "package: $NAME@$VERSION"
 
       - name: npm 版本（Trusted Publishing 需要 11.5.1+）
         run: npm --version
@@ -63,16 +77,31 @@ jobs:
           TAG="${GITHUB_REF_NAME#v}"
           echo "package=$PKG tag=$TAG"
           if [ "$PKG" != "$TAG" ]; then
-            echo "tag 与 package.json 版本不一致，拒绝发布" >&2
+            echo "::error::tag（$TAG）与 package.json 版本（$PKG）不一致，拒绝发布"
             exit 1
           fi
 
-      - name: 打包预览
-        run: npm pack --dry-run
+      - name: 检查包在 npm 上是否已存在
+        id: exists
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          CODE="$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/$NAME")"
+          echo "registry HTTP $CODE for $NAME"
+          if [ "$CODE" = "404" ]; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::包 $NAME 尚未在 npm 上创建。首次发布需要 NPM_TOKEN（Automation token），仅靠 Trusted Publishing 无法创建新包。"
+          else
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: 发布到 npm（Trusted Publishing + provenance）
-        # 布尔输入在 if 里不会自动转型，用 != true 判断，避免 "false" 字符串被当成真值
+      - name: 打包
+        run: npm pack
+
+      - name: 发布到 npm
+        # 布尔输入在 if 里不会自动转型，用 != true，避免 "false" 字符串被当成真值
         if: github.event_name == 'push' || inputs.dry-run != true
+        env:
+          NPM_TOKEN_SECRET: ${{ secrets.NPM_TOKEN }}
         run: |
           # 预发布版本（如 1.4.0-win.1）打 next 标签，避免覆盖 latest
           VERSION="$(node -p "require('./package.json').version")"
@@ -81,4 +110,55 @@ jobs:
             *)   TAG=latest ;;
           esac
           echo "publishing $VERSION with tag $TAG"
-          npm publish --access public --provenance --tag "$TAG"
+
+          if [ -n "$NPM_TOKEN_SECRET" ]; then
+            echo "认证方式：NPM_TOKEN"
+            NODE_AUTH_TOKEN="$NPM_TOKEN_SECRET" npm publish --access public --provenance --tag "$TAG"
+          elif [ "${{ steps.exists.outputs.exists }}" = "false" ]; then
+            echo "::error::包不存在且未配置 NPM_TOKEN，无法创建新包。"
+            echo "解决：在仓库 Settings → Secrets → Actions 添加 NPM_TOKEN（npm Automation token）。"
+            exit 1
+          else
+            echo "认证方式：Trusted Publishing (OIDC)"
+            npm publish --access public --provenance --tag "$TAG"
+          fi
+
+      - name: 上传包文件
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarball
+          path: "*.tgz"
+          if-no-files-found: warn
+
+  release:
+    needs: publish
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: 打包
+        run: npm pack
+
+      - name: 创建 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "*.tgz"
+          generate_release_notes: true
+          body: |
+            安装方式：
+
+            ```
+            dsh plugin --profile desktop add ${{ needs.publish.outputs.tarball }}
+            ```
+
+            或使用附带的 tarball：
+
+            ```
+            dsh plugin --profile desktop add file:./${{ needs.publish.outputs.tarball }}
+            ```
