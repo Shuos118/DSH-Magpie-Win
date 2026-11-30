@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "dsh-magpie-win",
   "version": "1.4.0-win.1",
   "description": "Installs and supervises the magpie gateway inside DeepSeek Harness, with process management and a graphical configuration panel. Supports Linux and Windows.",
@@ -15,6 +15,7 @@
   },
   "files": [
     "lib",
+    "scripts",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -33,7 +34,6 @@
     "dsh",
     "dsh-plugin",
     "dsh-bundle",
-    "dsh",
     "magpie",
     "gateway",
     "autostart"

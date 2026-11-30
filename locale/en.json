@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Magpie gateway",
-    "description": "Installs magpie inside DSH Go's built-in Ubuntu environment and keeps its local gateway (or gateway plus web console) running, with a native panel for status, start mode and the install proxy."
+    "description": "Installs magpie inside DSH on Linux and Windows and keeps its local gateway (or gateway plus web console) running, with a native panel for status, start mode and the install proxy."
   }
 }

@@ -7,7 +7,7 @@ name: Publish to npm
 # 发布走 npm Trusted Publishing（OIDC），不需要 NODE_AUTH_TOKEN。
 # 前置配置：npmjs.com → 包 dsh-magpie-win → Settings → Trusted Publisher
 #   Repository owner: Shuos118
-#   Repository name: dsh-magpie
+#   Repository name: dsh-magpie-win   ← 必须与 GitHub 仓库全名一致；仓库改过名的话这里要同步改，否则 OIDC 校验不过
 #   Workflow filename: publish.yml
 #   Environment: 留空
 #

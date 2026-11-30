@@ -1,8 +1,8 @@
-﻿# dsh-magpie-win
+# dsh-magpie-win
 
  [中文](README.md)
 
-A DeepSeek Harness plugin that installs and supervises the [magpie](https://github.com/yetone/magpie) gateway, with process management, status reporting and a graphical configuration panel. Supports Linux and Windows. This project extends [Hipple/dsh-magpie](https://github.com/Hipple/dsh-magpie) with Windows support and a Web GUI panel.
+A DeepSeek Harness plugin that installs and supervises the [magpie](https://github.com/yetone/magpie) gateway, with process management, status reporting and a graphical configuration panel. Supports Linux and Windows. This project extends [Hipple/dsh-go-magpie](https://github.com/Hipple/dsh-go-magpie) with Windows support and a Web GUI panel.
 
 ## Features
 
@@ -27,7 +27,7 @@ A DeepSeek Harness plugin that installs and supervises the [magpie](https://gith
 Install from a local directory (development mode — symlinked, so code changes apply after restarting DSH):
 
 ```bash
-dsh plugin --profile desktop add link:/path/to/dsh-magpie --config.minimumReleaseAge=0
+dsh plugin --profile desktop add link:/path/to/dsh-magpie-win --config.minimumReleaseAge=0
 ```
 
 Install from npm:
@@ -91,7 +91,7 @@ Changing ports or the web key restarts the plugin-managed gateway so the new val
 
 ## HTTP routes
 
-The panel communicates with the host over same-origin routes under the `/dsh-magpie` prefix.
+The panel communicates with the host over same-origin routes under the `/dsh-magpie-win` prefix.
 
 | Method | Path | Description |
 |---|---|---|
@@ -130,7 +130,7 @@ Messages such as `catalog: TLS handshake timeout` or `partners: TLS handshake ti
 ## Layout
 
 ```
-dsh-magpie/
+dsh-magpie-win/
 ├── lib/
 │   ├── core.js        Controller: platform handling, installation, supervision, state
 │   ├── routes.js      HTTP route implementation

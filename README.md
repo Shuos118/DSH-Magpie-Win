@@ -1,10 +1,10 @@
-﻿# dsh-magpie-win
+# dsh-magpie-win
 
  [English](README.en.md)
 
 将 magpie 本地网关塞进 DeepSeek Harness 
 
-在 DeepSeek Harness 中安装并托管 [magpie](https://github.com/yetone/magpie) 网关的插件，提供状态管理、进程托管与图形化配置面板，支持 Linux 与 Windows。本项目基于 [Hipple/dsh-magpie](https://github.com/Hipple/dsh-magpie) 扩展，新增 Windows 平台支持与 Web GUI 面板。
+在 DeepSeek Harness 中安装并托管 [magpie](https://github.com/yetone/magpie) 网关的插件，提供状态管理、进程托管与图形化配置面板，支持 Linux 与 Windows。本项目基于 [Hipple/dsh-go-magpie](https://github.com/Hipple/dsh-go-magpie) 扩展，新增 Windows 平台支持与 Web GUI 面板。
 
 ## 功能
 
@@ -29,7 +29,7 @@
 从本地目录安装（开发模式，符号链接，改动代码后重启 DSH 即生效）：
 
 ```bash
-dsh plugin --profile desktop add link:/path/to/dsh-magpie --config.minimumReleaseAge=0
+dsh plugin --profile desktop add link:/path/to/dsh-magpie-win --config.minimumReleaseAge=0
 ```
 
 从 npm 安装：
@@ -93,7 +93,7 @@ Windows 下二进制默认安装到：
 
 ## HTTP 接口
 
-面板通过同源路由与宿主通信，前缀为 `/dsh-magpie`。
+面板通过同源路由与宿主通信，前缀为 `/dsh-magpie-win`。
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
@@ -132,7 +132,7 @@ powershell -File scripts/fetch-bun.ps1
 ## 目录结构
 
 ```
-dsh-magpie/
+dsh-magpie-win/
 ├── lib/
 │   ├── core.js        控制器：平台适配、安装、进程托管、状态采集
 │   ├── routes.js      HTTP 接口实现
