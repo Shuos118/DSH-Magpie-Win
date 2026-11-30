@@ -1,4 +1,4 @@
-# dsh-magpie-win
+# DSH-Magpie-Win
 
  [中文](https://github.com/Shuos118/dsh-magpie-win/blob/main/README-zh.md)
 
