@@ -1,4 +1,6 @@
-﻿# dsh-magpie
+﻿# dsh-magpie-win
+
+ [中文](README.md)
 
 A DeepSeek Harness plugin that installs and supervises the [magpie](https://github.com/yetone/magpie) gateway, with process management, status reporting and a graphical configuration panel. Supports Linux and Windows. This project extends [Hipple/dsh-magpie](https://github.com/Hipple/dsh-magpie) with Windows support and a Web GUI panel.
 
