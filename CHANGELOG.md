@@ -2,6 +2,17 @@
 
 本项目遵循语义化版本，版本号与上游 dsh-go-magpie 对齐。
 
+## 1.4.1
+
+### 修复
+
+- npm 页面上的 README 语言切换链接失效：相对路径在 npm 上无法跳转，两个 README 的语言链接改为 GitHub 绝对地址
+- `package.json` 的 `files` 字段引用了已重命名的 `README.en.md`，改为 `README.zh.md`
+
+### 变更
+
+- 文档结构改为 `README.md`（英文，默认）+ `README.zh.md`（中文），npm 页面展示英文版
+
 ## 1.4.0
 
 首个发布版本，基于 dsh-go-magpie 1.4.0。
