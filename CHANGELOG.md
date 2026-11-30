@@ -2,6 +2,13 @@
 
 本项目遵循语义化版本，版本号与上游 dsh-go-magpie 对齐。
 
+## 1.4.3
+
+### 变更
+
+- GitHub 仓库更名为 `DSH-Magpie-Win`，`package.json` 的 `repository`、`homepage`、`bugs` 与两个 README 的语言切换链接同步更新
+- npm 包名保持 `dsh-magpie-win`（npm 不接受大写字母），安装命令不变
+
 ## 1.4.2
 
 ### 变更

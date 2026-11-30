@@ -1,6 +1,6 @@
 {
   "name": "dsh-magpie-win",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Installs and supervises the magpie gateway inside DeepSeek Harness, with process management and a graphical configuration panel. Supports Linux and Windows.",
   "license": "MIT",
   "type": "module",
@@ -38,13 +38,13 @@
     "autostart"
   ],
   "author": "Shuos118",
-  "homepage": "https://github.com/Shuos118/dsh-magpie-win#readme",
+  "homepage": "https://github.com/Shuos118/DSH-Magpie-Win#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Shuos118/dsh-magpie-win.git"
+    "url": "git+https://github.com/Shuos118/DSH-Magpie-Win.git"
   },
   "bugs": {
-    "url": "https://github.com/Shuos118/dsh-magpie-win/issues"
+    "url": "https://github.com/Shuos118/DSH-Magpie-Win/issues"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
