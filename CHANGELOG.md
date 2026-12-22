@@ -2,6 +2,14 @@
 
 本项目遵循语义化版本，版本号与上游 dsh-go-magpie 对齐。
 
+## 1.5.0
+
+### 变更
+
+- 适配 DeepSeek Harness 0.3 系列（已验证 0.3.0-rc.1 至 0.3.0-rc.4 的 bundle patch、client 模块系统、slots 注入与 webServer 前缀路由接口）
+- `engines.dsh` 更新为 `>=0.3.0-rc.1 <0.4.0-0`
+- 修复 `package.json` 中 `dshGo.title.zh` 的中文乱码
+
 ## 1.4.3
 
 ### 变更

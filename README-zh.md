@@ -19,7 +19,7 @@
 
 | 项目 | 要求 |
 |---|---|
-| DeepSeek Harness | `>= 0.2.1-rc.2 < 0.3.0` |
+| DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` |
 | Node.js | `>= 22.19` |
 | Windows | 10 1803 及以上，x64 或 arm64 |
 | Linux | 需 GTK 3 与 WebKitGTK 4.1（桌面版）或纯命令行环境 |

@@ -17,7 +17,7 @@ A DeepSeek Harness plugin that installs and supervises the [magpie](https://gith
 
 | Item | Requirement |
 |---|---|
-| DeepSeek Harness | `>= 0.2.1-rc.2 < 0.3.0` |
+| DeepSeek Harness | `>= 0.3.0-rc.1 < 0.4.0` |
 | Node.js | `>= 22.19` |
 | Windows | 10 build 17134 or later, x64 or arm64 |
 | Linux | GTK 3 and WebKitGTK 4.1 for the desktop build, or a headless environment |
